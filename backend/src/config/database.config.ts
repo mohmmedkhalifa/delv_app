@@ -12,7 +12,9 @@ export const databaseConfig = (configService: ConfigService): TypeOrmModuleOptio
   synchronize: configService.get<string>('NODE_ENV') === 'development',
   logging: configService.get<string>('LOG_LEVEL') === 'debug',
   ssl:
-    configService.get<string>('NODE_ENV') !== 'development'
+    configService.get<string>('DATABASE_SSL') === 'true' ||
+    configService.get<string>('NODE_ENV') !== 'development' ||
+    (configService.get<string>('DATABASE_HOST') || '').includes('supabase')
       ? {
           rejectUnauthorized: false,
         }
@@ -21,6 +23,6 @@ export const databaseConfig = (configService: ConfigService): TypeOrmModuleOptio
   extra: {
     max: 20,
     idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 2000,
+    connectionTimeoutMillis: 10000,
   },
 })

@@ -12,6 +12,11 @@ async function seed() {
     username: process.env.DATABASE_USERNAME || 'postgres',
     password: process.env.DATABASE_PASSWORD || 'postgres',
     database: process.env.DATABASE_NAME || 'delv_platform_db',
+    ssl:
+      process.env.DATABASE_SSL === 'true' ||
+      (process.env.DATABASE_HOST || '').includes('supabase')
+        ? { rejectUnauthorized: false }
+        : false,
     entities: [],
     synchronize: false,
   })
