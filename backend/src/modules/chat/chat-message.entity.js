@@ -1,0 +1,193 @@
+"use strict";
+var __esDecorate = (this && this.__esDecorate) || function (ctor, descriptorIn, decorators, contextIn, initializers, extraInitializers) {
+    function accept(f) { if (f !== void 0 && typeof f !== "function") throw new TypeError("Function expected"); return f; }
+    var kind = contextIn.kind, key = kind === "getter" ? "get" : kind === "setter" ? "set" : "value";
+    var target = !descriptorIn && ctor ? contextIn["static"] ? ctor : ctor.prototype : null;
+    var descriptor = descriptorIn || (target ? Object.getOwnPropertyDescriptor(target, contextIn.name) : {});
+    var _, done = false;
+    for (var i = decorators.length - 1; i >= 0; i--) {
+        var context = {};
+        for (var p in contextIn) context[p] = p === "access" ? {} : contextIn[p];
+        for (var p in contextIn.access) context.access[p] = contextIn.access[p];
+        context.addInitializer = function (f) { if (done) throw new TypeError("Cannot add initializers after decoration has completed"); extraInitializers.push(accept(f || null)); };
+        var result = (0, decorators[i])(kind === "accessor" ? { get: descriptor.get, set: descriptor.set } : descriptor[key], context);
+        if (kind === "accessor") {
+            if (result === void 0) continue;
+            if (result === null || typeof result !== "object") throw new TypeError("Object expected");
+            if (_ = accept(result.get)) descriptor.get = _;
+            if (_ = accept(result.set)) descriptor.set = _;
+            if (_ = accept(result.init)) initializers.unshift(_);
+        }
+        else if (_ = accept(result)) {
+            if (kind === "field") initializers.unshift(_);
+            else descriptor[key] = _;
+        }
+    }
+    if (target) Object.defineProperty(target, contextIn.name, descriptor);
+    done = true;
+};
+var __runInitializers = (this && this.__runInitializers) || function (thisArg, initializers, value) {
+    var useValue = arguments.length > 2;
+    for (var i = 0; i < initializers.length; i++) {
+        value = useValue ? initializers[i].call(thisArg, value) : initializers[i].call(thisArg);
+    }
+    return useValue ? value : void 0;
+};
+var __setFunctionName = (this && this.__setFunctionName) || function (f, name, prefix) {
+    if (typeof name === "symbol") name = name.description ? "[".concat(name.description, "]") : "";
+    return Object.defineProperty(f, "name", { configurable: true, value: prefix ? "".concat(prefix, " ", name) : name });
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ChatMessage = exports.ChatMessageStatus = void 0;
+var typeorm_1 = require("typeorm");
+var user_entity_1 = require("@modules/user/user.entity");
+var captain_entity_1 = require("@modules/captain/captain.entity");
+var order_entity_1 = require("@modules/order/order.entity");
+var ChatMessageStatus;
+(function (ChatMessageStatus) {
+    ChatMessageStatus["SENT"] = "sent";
+    ChatMessageStatus["READ"] = "read";
+    ChatMessageStatus["FAILED"] = "failed";
+})(ChatMessageStatus || (exports.ChatMessageStatus = ChatMessageStatus = {}));
+var ChatMessage = function () {
+    var _classDecorators = [(0, typeorm_1.Entity)('chat_messages')];
+    var _classDescriptor;
+    var _classExtraInitializers = [];
+    var _classThis;
+    var _id_decorators;
+    var _id_initializers = [];
+    var _id_extraInitializers = [];
+    var _orderId_decorators;
+    var _orderId_initializers = [];
+    var _orderId_extraInitializers = [];
+    var _senderId_decorators;
+    var _senderId_initializers = [];
+    var _senderId_extraInitializers = [];
+    var _receiverId_decorators;
+    var _receiverId_initializers = [];
+    var _receiverId_extraInitializers = [];
+    var _senderType_decorators;
+    var _senderType_initializers = [];
+    var _senderType_extraInitializers = [];
+    var _receiverType_decorators;
+    var _receiverType_initializers = [];
+    var _receiverType_extraInitializers = [];
+    var _message_decorators;
+    var _message_initializers = [];
+    var _message_extraInitializers = [];
+    var _image_decorators;
+    var _image_initializers = [];
+    var _image_extraInitializers = [];
+    var _status_decorators;
+    var _status_initializers = [];
+    var _status_extraInitializers = [];
+    var _isPublic_decorators;
+    var _isPublic_initializers = [];
+    var _isPublic_extraInitializers = [];
+    var _readAt_decorators;
+    var _readAt_initializers = [];
+    var _readAt_extraInitializers = [];
+    var _deleted_decorators;
+    var _deleted_initializers = [];
+    var _deleted_extraInitializers = [];
+    var _deletedAt_decorators;
+    var _deletedAt_initializers = [];
+    var _deletedAt_extraInitializers = [];
+    var _sender_decorators;
+    var _sender_initializers = [];
+    var _sender_extraInitializers = [];
+    var _senderCaptain_decorators;
+    var _senderCaptain_initializers = [];
+    var _senderCaptain_extraInitializers = [];
+    var _receiver_decorators;
+    var _receiver_initializers = [];
+    var _receiver_extraInitializers = [];
+    var _receiverCaptain_decorators;
+    var _receiverCaptain_initializers = [];
+    var _receiverCaptain_extraInitializers = [];
+    var _order_decorators;
+    var _order_initializers = [];
+    var _order_extraInitializers = [];
+    var _createdAt_decorators;
+    var _createdAt_initializers = [];
+    var _createdAt_extraInitializers = [];
+    var _updatedAt_decorators;
+    var _updatedAt_initializers = [];
+    var _updatedAt_extraInitializers = [];
+    var ChatMessage = _classThis = /** @class */ (function () {
+        function ChatMessage_1() {
+            this.id = __runInitializers(this, _id_initializers, void 0);
+            this.orderId = (__runInitializers(this, _id_extraInitializers), __runInitializers(this, _orderId_initializers, void 0));
+            this.senderId = (__runInitializers(this, _orderId_extraInitializers), __runInitializers(this, _senderId_initializers, void 0));
+            this.receiverId = (__runInitializers(this, _senderId_extraInitializers), __runInitializers(this, _receiverId_initializers, void 0));
+            this.senderType = (__runInitializers(this, _receiverId_extraInitializers), __runInitializers(this, _senderType_initializers, void 0));
+            this.receiverType = (__runInitializers(this, _senderType_extraInitializers), __runInitializers(this, _receiverType_initializers, void 0));
+            this.message = (__runInitializers(this, _receiverType_extraInitializers), __runInitializers(this, _message_initializers, void 0));
+            this.image = (__runInitializers(this, _message_extraInitializers), __runInitializers(this, _image_initializers, void 0));
+            this.status = (__runInitializers(this, _image_extraInitializers), __runInitializers(this, _status_initializers, void 0));
+            this.isPublic = (__runInitializers(this, _status_extraInitializers), __runInitializers(this, _isPublic_initializers, void 0));
+            this.readAt = (__runInitializers(this, _isPublic_extraInitializers), __runInitializers(this, _readAt_initializers, void 0));
+            this.deleted = (__runInitializers(this, _readAt_extraInitializers), __runInitializers(this, _deleted_initializers, void 0));
+            this.deletedAt = (__runInitializers(this, _deleted_extraInitializers), __runInitializers(this, _deletedAt_initializers, void 0));
+            this.sender = (__runInitializers(this, _deletedAt_extraInitializers), __runInitializers(this, _sender_initializers, void 0));
+            this.senderCaptain = (__runInitializers(this, _sender_extraInitializers), __runInitializers(this, _senderCaptain_initializers, void 0));
+            this.receiver = (__runInitializers(this, _senderCaptain_extraInitializers), __runInitializers(this, _receiver_initializers, void 0));
+            this.receiverCaptain = (__runInitializers(this, _receiver_extraInitializers), __runInitializers(this, _receiverCaptain_initializers, void 0));
+            this.order = (__runInitializers(this, _receiverCaptain_extraInitializers), __runInitializers(this, _order_initializers, void 0));
+            this.createdAt = (__runInitializers(this, _order_extraInitializers), __runInitializers(this, _createdAt_initializers, void 0));
+            this.updatedAt = (__runInitializers(this, _createdAt_extraInitializers), __runInitializers(this, _updatedAt_initializers, void 0));
+            __runInitializers(this, _updatedAt_extraInitializers);
+        }
+        return ChatMessage_1;
+    }());
+    __setFunctionName(_classThis, "ChatMessage");
+    (function () {
+        var _metadata = typeof Symbol === "function" && Symbol.metadata ? Object.create(null) : void 0;
+        _id_decorators = [(0, typeorm_1.PrimaryGeneratedColumn)('uuid')];
+        _orderId_decorators = [(0, typeorm_1.Column)({ name: 'order_id', type: 'uuid', nullable: true })];
+        _senderId_decorators = [(0, typeorm_1.Column)({ name: 'sender_id', type: 'uuid' })];
+        _receiverId_decorators = [(0, typeorm_1.Column)({ name: 'receiver_id', type: 'uuid', nullable: true })];
+        _senderType_decorators = [(0, typeorm_1.Column)({ name: 'sender_type', type: 'enum', enum: ['user', 'captain'] })];
+        _receiverType_decorators = [(0, typeorm_1.Column)({ name: 'receiver_type', type: 'enum', enum: ['user', 'captain'] })];
+        _message_decorators = [(0, typeorm_1.Column)({ name: 'message', type: 'text', nullable: true })];
+        _image_decorators = [(0, typeorm_1.Column)({ name: 'image', type: 'varchar', nullable: true })];
+        _status_decorators = [(0, typeorm_1.Column)({ name: 'status', type: 'enum', enum: ChatMessageStatus, default: ChatMessageStatus.SENT })];
+        _isPublic_decorators = [(0, typeorm_1.Column)({ name: 'is_public', type: 'boolean', default: false })];
+        _readAt_decorators = [(0, typeorm_1.Column)({ name: 'read_at', type: 'timestamp', nullable: true })];
+        _deleted_decorators = [(0, typeorm_1.Column)({ name: 'deleted', type: 'boolean', default: false })];
+        _deletedAt_decorators = [(0, typeorm_1.Column)({ name: 'deleted_at', type: 'timestamp', nullable: true })];
+        _sender_decorators = [(0, typeorm_1.ManyToOne)(function () { return user_entity_1.User; }, function (user) { return user.sentMessages; })];
+        _senderCaptain_decorators = [(0, typeorm_1.ManyToOne)(function () { return captain_entity_1.Captain; }, function (captain) { return captain.sentMessages; })];
+        _receiver_decorators = [(0, typeorm_1.ManyToOne)(function () { return user_entity_1.User; }, function (user) { return user.receivedMessages; })];
+        _receiverCaptain_decorators = [(0, typeorm_1.ManyToOne)(function () { return captain_entity_1.Captain; }, function (captain) { return captain.receivedMessages; })];
+        _order_decorators = [(0, typeorm_1.ManyToOne)(function () { return order_entity_1.Order; }, function (order) { return order.messages; })];
+        _createdAt_decorators = [(0, typeorm_1.CreateDateColumn)({ name: 'created_at' })];
+        _updatedAt_decorators = [(0, typeorm_1.UpdateDateColumn)({ name: 'updated_at' })];
+        __esDecorate(null, null, _id_decorators, { kind: "field", name: "id", static: false, private: false, access: { has: function (obj) { return "id" in obj; }, get: function (obj) { return obj.id; }, set: function (obj, value) { obj.id = value; } }, metadata: _metadata }, _id_initializers, _id_extraInitializers);
+        __esDecorate(null, null, _orderId_decorators, { kind: "field", name: "orderId", static: false, private: false, access: { has: function (obj) { return "orderId" in obj; }, get: function (obj) { return obj.orderId; }, set: function (obj, value) { obj.orderId = value; } }, metadata: _metadata }, _orderId_initializers, _orderId_extraInitializers);
+        __esDecorate(null, null, _senderId_decorators, { kind: "field", name: "senderId", static: false, private: false, access: { has: function (obj) { return "senderId" in obj; }, get: function (obj) { return obj.senderId; }, set: function (obj, value) { obj.senderId = value; } }, metadata: _metadata }, _senderId_initializers, _senderId_extraInitializers);
+        __esDecorate(null, null, _receiverId_decorators, { kind: "field", name: "receiverId", static: false, private: false, access: { has: function (obj) { return "receiverId" in obj; }, get: function (obj) { return obj.receiverId; }, set: function (obj, value) { obj.receiverId = value; } }, metadata: _metadata }, _receiverId_initializers, _receiverId_extraInitializers);
+        __esDecorate(null, null, _senderType_decorators, { kind: "field", name: "senderType", static: false, private: false, access: { has: function (obj) { return "senderType" in obj; }, get: function (obj) { return obj.senderType; }, set: function (obj, value) { obj.senderType = value; } }, metadata: _metadata }, _senderType_initializers, _senderType_extraInitializers);
+        __esDecorate(null, null, _receiverType_decorators, { kind: "field", name: "receiverType", static: false, private: false, access: { has: function (obj) { return "receiverType" in obj; }, get: function (obj) { return obj.receiverType; }, set: function (obj, value) { obj.receiverType = value; } }, metadata: _metadata }, _receiverType_initializers, _receiverType_extraInitializers);
+        __esDecorate(null, null, _message_decorators, { kind: "field", name: "message", static: false, private: false, access: { has: function (obj) { return "message" in obj; }, get: function (obj) { return obj.message; }, set: function (obj, value) { obj.message = value; } }, metadata: _metadata }, _message_initializers, _message_extraInitializers);
+        __esDecorate(null, null, _image_decorators, { kind: "field", name: "image", static: false, private: false, access: { has: function (obj) { return "image" in obj; }, get: function (obj) { return obj.image; }, set: function (obj, value) { obj.image = value; } }, metadata: _metadata }, _image_initializers, _image_extraInitializers);
+        __esDecorate(null, null, _status_decorators, { kind: "field", name: "status", static: false, private: false, access: { has: function (obj) { return "status" in obj; }, get: function (obj) { return obj.status; }, set: function (obj, value) { obj.status = value; } }, metadata: _metadata }, _status_initializers, _status_extraInitializers);
+        __esDecorate(null, null, _isPublic_decorators, { kind: "field", name: "isPublic", static: false, private: false, access: { has: function (obj) { return "isPublic" in obj; }, get: function (obj) { return obj.isPublic; }, set: function (obj, value) { obj.isPublic = value; } }, metadata: _metadata }, _isPublic_initializers, _isPublic_extraInitializers);
+        __esDecorate(null, null, _readAt_decorators, { kind: "field", name: "readAt", static: false, private: false, access: { has: function (obj) { return "readAt" in obj; }, get: function (obj) { return obj.readAt; }, set: function (obj, value) { obj.readAt = value; } }, metadata: _metadata }, _readAt_initializers, _readAt_extraInitializers);
+        __esDecorate(null, null, _deleted_decorators, { kind: "field", name: "deleted", static: false, private: false, access: { has: function (obj) { return "deleted" in obj; }, get: function (obj) { return obj.deleted; }, set: function (obj, value) { obj.deleted = value; } }, metadata: _metadata }, _deleted_initializers, _deleted_extraInitializers);
+        __esDecorate(null, null, _deletedAt_decorators, { kind: "field", name: "deletedAt", static: false, private: false, access: { has: function (obj) { return "deletedAt" in obj; }, get: function (obj) { return obj.deletedAt; }, set: function (obj, value) { obj.deletedAt = value; } }, metadata: _metadata }, _deletedAt_initializers, _deletedAt_extraInitializers);
+        __esDecorate(null, null, _sender_decorators, { kind: "field", name: "sender", static: false, private: false, access: { has: function (obj) { return "sender" in obj; }, get: function (obj) { return obj.sender; }, set: function (obj, value) { obj.sender = value; } }, metadata: _metadata }, _sender_initializers, _sender_extraInitializers);
+        __esDecorate(null, null, _senderCaptain_decorators, { kind: "field", name: "senderCaptain", static: false, private: false, access: { has: function (obj) { return "senderCaptain" in obj; }, get: function (obj) { return obj.senderCaptain; }, set: function (obj, value) { obj.senderCaptain = value; } }, metadata: _metadata }, _senderCaptain_initializers, _senderCaptain_extraInitializers);
+        __esDecorate(null, null, _receiver_decorators, { kind: "field", name: "receiver", static: false, private: false, access: { has: function (obj) { return "receiver" in obj; }, get: function (obj) { return obj.receiver; }, set: function (obj, value) { obj.receiver = value; } }, metadata: _metadata }, _receiver_initializers, _receiver_extraInitializers);
+        __esDecorate(null, null, _receiverCaptain_decorators, { kind: "field", name: "receiverCaptain", static: false, private: false, access: { has: function (obj) { return "receiverCaptain" in obj; }, get: function (obj) { return obj.receiverCaptain; }, set: function (obj, value) { obj.receiverCaptain = value; } }, metadata: _metadata }, _receiverCaptain_initializers, _receiverCaptain_extraInitializers);
+        __esDecorate(null, null, _order_decorators, { kind: "field", name: "order", static: false, private: false, access: { has: function (obj) { return "order" in obj; }, get: function (obj) { return obj.order; }, set: function (obj, value) { obj.order = value; } }, metadata: _metadata }, _order_initializers, _order_extraInitializers);
+        __esDecorate(null, null, _createdAt_decorators, { kind: "field", name: "createdAt", static: false, private: false, access: { has: function (obj) { return "createdAt" in obj; }, get: function (obj) { return obj.createdAt; }, set: function (obj, value) { obj.createdAt = value; } }, metadata: _metadata }, _createdAt_initializers, _createdAt_extraInitializers);
+        __esDecorate(null, null, _updatedAt_decorators, { kind: "field", name: "updatedAt", static: false, private: false, access: { has: function (obj) { return "updatedAt" in obj; }, get: function (obj) { return obj.updatedAt; }, set: function (obj, value) { obj.updatedAt = value; } }, metadata: _metadata }, _updatedAt_initializers, _updatedAt_extraInitializers);
+        __esDecorate(null, _classDescriptor = { value: _classThis }, _classDecorators, { kind: "class", name: _classThis.name, metadata: _metadata }, null, _classExtraInitializers);
+        ChatMessage = _classThis = _classDescriptor.value;
+        if (_metadata) Object.defineProperty(_classThis, Symbol.metadata, { enumerable: true, configurable: true, writable: true, value: _metadata });
+        __runInitializers(_classThis, _classExtraInitializers);
+    })();
+    return ChatMessage = _classThis;
+}();
+exports.ChatMessage = ChatMessage;

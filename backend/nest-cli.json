@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "assets": ["**/*.notifications"],
+    "watchAssets": true
+  },
+  "collectCoverage": false,
+  "coverDirectory": "coverage",
+  "collectCoverageFrom": [
+    "src/**/*.{js,ts}",
+    "!src/main.ts",
+    "!src/**/*.interface.ts",
+    "!src/**/*.dto.ts"
+  ]
+}

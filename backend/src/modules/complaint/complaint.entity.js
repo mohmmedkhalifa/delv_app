@@ -1,0 +1,202 @@
+"use strict";
+var __esDecorate = (this && this.__esDecorate) || function (ctor, descriptorIn, decorators, contextIn, initializers, extraInitializers) {
+    function accept(f) { if (f !== void 0 && typeof f !== "function") throw new TypeError("Function expected"); return f; }
+    var kind = contextIn.kind, key = kind === "getter" ? "get" : kind === "setter" ? "set" : "value";
+    var target = !descriptorIn && ctor ? contextIn["static"] ? ctor : ctor.prototype : null;
+    var descriptor = descriptorIn || (target ? Object.getOwnPropertyDescriptor(target, contextIn.name) : {});
+    var _, done = false;
+    for (var i = decorators.length - 1; i >= 0; i--) {
+        var context = {};
+        for (var p in contextIn) context[p] = p === "access" ? {} : contextIn[p];
+        for (var p in contextIn.access) context.access[p] = contextIn.access[p];
+        context.addInitializer = function (f) { if (done) throw new TypeError("Cannot add initializers after decoration has completed"); extraInitializers.push(accept(f || null)); };
+        var result = (0, decorators[i])(kind === "accessor" ? { get: descriptor.get, set: descriptor.set } : descriptor[key], context);
+        if (kind === "accessor") {
+            if (result === void 0) continue;
+            if (result === null || typeof result !== "object") throw new TypeError("Object expected");
+            if (_ = accept(result.get)) descriptor.get = _;
+            if (_ = accept(result.set)) descriptor.set = _;
+            if (_ = accept(result.init)) initializers.unshift(_);
+        }
+        else if (_ = accept(result)) {
+            if (kind === "field") initializers.unshift(_);
+            else descriptor[key] = _;
+        }
+    }
+    if (target) Object.defineProperty(target, contextIn.name, descriptor);
+    done = true;
+};
+var __runInitializers = (this && this.__runInitializers) || function (thisArg, initializers, value) {
+    var useValue = arguments.length > 2;
+    for (var i = 0; i < initializers.length; i++) {
+        value = useValue ? initializers[i].call(thisArg, value) : initializers[i].call(thisArg);
+    }
+    return useValue ? value : void 0;
+};
+var __setFunctionName = (this && this.__setFunctionName) || function (f, name, prefix) {
+    if (typeof name === "symbol") name = name.description ? "[".concat(name.description, "]") : "";
+    return Object.defineProperty(f, "name", { configurable: true, value: prefix ? "".concat(prefix, " ", name) : name });
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Complaint = exports.ComplaintCategory = exports.ComplaintStatus = void 0;
+var typeorm_1 = require("typeorm");
+var user_entity_1 = require("@modules/user/user.entity");
+var captain_entity_1 = require("@modules/captain/captain.entity");
+var order_entity_1 = require("@modules/order/order.entity");
+var ComplaintStatus;
+(function (ComplaintStatus) {
+    ComplaintStatus["PENDING"] = "pending";
+    ComplaintStatus["IN_REVIEW"] = "in_review";
+    ComplaintStatus["RESOLVED"] = "resolved";
+    ComplaintStatus["CLOSED"] = "closed";
+})(ComplaintStatus || (exports.ComplaintStatus = ComplaintStatus = {}));
+var ComplaintCategory;
+(function (ComplaintCategory) {
+    ComplaintCategory["ABUSE"] = "abuse";
+    ComplaintCategory["FRAUD"] = "fraud";
+    ComplaintCategory["FAKE_INFORMATION"] = "fake_information";
+    ComplaintCategory["DELIVERY_ISSUE"] = "delivery_issue";
+    ComplaintCategory["OTHER"] = "other";
+})(ComplaintCategory || (exports.ComplaintCategory = ComplaintCategory = {}));
+var Complaint = function () {
+    var _classDecorators = [(0, typeorm_1.Entity)('complaints')];
+    var _classDescriptor;
+    var _classExtraInitializers = [];
+    var _classThis;
+    var _id_decorators;
+    var _id_initializers = [];
+    var _id_extraInitializers = [];
+    var _complainantId_decorators;
+    var _complainantId_initializers = [];
+    var _complainantId_extraInitializers = [];
+    var _complainantType_decorators;
+    var _complainantType_initializers = [];
+    var _complainantType_extraInitializers = [];
+    var _captainId_decorators;
+    var _captainId_initializers = [];
+    var _captainId_extraInitializers = [];
+    var _orderId_decorators;
+    var _orderId_initializers = [];
+    var _orderId_extraInitializers = [];
+    var _category_decorators;
+    var _category_initializers = [];
+    var _category_extraInitializers = [];
+    var _title_decorators;
+    var _title_initializers = [];
+    var _title_extraInitializers = [];
+    var _description_decorators;
+    var _description_initializers = [];
+    var _description_extraInitializers = [];
+    var _evidence_decorators;
+    var _evidence_initializers = [];
+    var _evidence_extraInitializers = [];
+    var _status_decorators;
+    var _status_initializers = [];
+    var _status_extraInitializers = [];
+    var _resolvedBy_decorators;
+    var _resolvedBy_initializers = [];
+    var _resolvedBy_extraInitializers = [];
+    var _resolutionNotes_decorators;
+    var _resolutionNotes_initializers = [];
+    var _resolutionNotes_extraInitializers = [];
+    var _resolutionDate_decorators;
+    var _resolutionDate_initializers = [];
+    var _resolutionDate_extraInitializers = [];
+    var _archived_decorators;
+    var _archived_initializers = [];
+    var _archived_extraInitializers = [];
+    var _createdAt_decorators;
+    var _createdAt_initializers = [];
+    var _createdAt_extraInitializers = [];
+    var _updatedAt_decorators;
+    var _updatedAt_initializers = [];
+    var _updatedAt_extraInitializers = [];
+    var _complainant_decorators;
+    var _complainant_initializers = [];
+    var _complainant_extraInitializers = [];
+    var _complainee_decorators;
+    var _complainee_initializers = [];
+    var _complainee_extraInitializers = [];
+    var _captain_decorators;
+    var _captain_initializers = [];
+    var _captain_extraInitializers = [];
+    var _order_decorators;
+    var _order_initializers = [];
+    var _order_extraInitializers = [];
+    var Complaint = _classThis = /** @class */ (function () {
+        function Complaint_1() {
+            this.id = __runInitializers(this, _id_initializers, void 0);
+            this.complainantId = (__runInitializers(this, _id_extraInitializers), __runInitializers(this, _complainantId_initializers, void 0));
+            this.complainantType = (__runInitializers(this, _complainantId_extraInitializers), __runInitializers(this, _complainantType_initializers, void 0));
+            this.captainId = (__runInitializers(this, _complainantType_extraInitializers), __runInitializers(this, _captainId_initializers, void 0));
+            this.orderId = (__runInitializers(this, _captainId_extraInitializers), __runInitializers(this, _orderId_initializers, void 0));
+            this.category = (__runInitializers(this, _orderId_extraInitializers), __runInitializers(this, _category_initializers, void 0));
+            this.title = (__runInitializers(this, _category_extraInitializers), __runInitializers(this, _title_initializers, void 0));
+            this.description = (__runInitializers(this, _title_extraInitializers), __runInitializers(this, _description_initializers, void 0));
+            this.evidence = (__runInitializers(this, _description_extraInitializers), __runInitializers(this, _evidence_initializers, void 0));
+            this.status = (__runInitializers(this, _evidence_extraInitializers), __runInitializers(this, _status_initializers, void 0));
+            this.resolvedBy = (__runInitializers(this, _status_extraInitializers), __runInitializers(this, _resolvedBy_initializers, void 0));
+            this.resolutionNotes = (__runInitializers(this, _resolvedBy_extraInitializers), __runInitializers(this, _resolutionNotes_initializers, void 0));
+            this.resolutionDate = (__runInitializers(this, _resolutionNotes_extraInitializers), __runInitializers(this, _resolutionDate_initializers, void 0));
+            this.archived = (__runInitializers(this, _resolutionDate_extraInitializers), __runInitializers(this, _archived_initializers, void 0));
+            this.createdAt = (__runInitializers(this, _archived_extraInitializers), __runInitializers(this, _createdAt_initializers, void 0));
+            this.updatedAt = (__runInitializers(this, _createdAt_extraInitializers), __runInitializers(this, _updatedAt_initializers, void 0));
+            this.complainant = (__runInitializers(this, _updatedAt_extraInitializers), __runInitializers(this, _complainant_initializers, void 0));
+            this.complainee = (__runInitializers(this, _complainant_extraInitializers), __runInitializers(this, _complainee_initializers, void 0));
+            this.captain = (__runInitializers(this, _complainee_extraInitializers), __runInitializers(this, _captain_initializers, void 0));
+            this.order = (__runInitializers(this, _captain_extraInitializers), __runInitializers(this, _order_initializers, void 0));
+            __runInitializers(this, _order_extraInitializers);
+        }
+        return Complaint_1;
+    }());
+    __setFunctionName(_classThis, "Complaint");
+    (function () {
+        var _metadata = typeof Symbol === "function" && Symbol.metadata ? Object.create(null) : void 0;
+        _id_decorators = [(0, typeorm_1.PrimaryGeneratedColumn)('uuid')];
+        _complainantId_decorators = [(0, typeorm_1.Column)({ name: 'complainant_id', type: 'uuid' })];
+        _complainantType_decorators = [(0, typeorm_1.Column)({ name: 'complainant_type', type: 'enum', enum: ['user', 'captain'] })];
+        _captainId_decorators = [(0, typeorm_1.Column)({ name: 'captain_id', type: 'uuid', nullable: true })];
+        _orderId_decorators = [(0, typeorm_1.Column)({ name: 'order_id', type: 'uuid', nullable: true })];
+        _category_decorators = [(0, typeorm_1.Column)({ name: 'category', type: 'enum', enum: ComplaintCategory })];
+        _title_decorators = [(0, typeorm_1.Column)({ name: 'title', type: 'varchar', length: 200 })];
+        _description_decorators = [(0, typeorm_1.Column)({ name: 'description', type: 'text' })];
+        _evidence_decorators = [(0, typeorm_1.Column)({ name: 'evidence', type: 'varchar', nullable: true })];
+        _status_decorators = [(0, typeorm_1.Column)({ name: 'status', type: 'enum', enum: ComplaintStatus, default: ComplaintStatus.PENDING })];
+        _resolvedBy_decorators = [(0, typeorm_1.Column)({ name: 'resolved_by', type: 'uuid', nullable: true })];
+        _resolutionNotes_decorators = [(0, typeorm_1.Column)({ name: 'resolution_notes', type: 'text', nullable: true })];
+        _resolutionDate_decorators = [(0, typeorm_1.Column)({ name: 'resolution_date', type: 'timestamp', nullable: true })];
+        _archived_decorators = [(0, typeorm_1.Column)({ name: 'archived', type: 'boolean', default: false })];
+        _createdAt_decorators = [(0, typeorm_1.CreateDateColumn)({ name: 'created_at' })];
+        _updatedAt_decorators = [(0, typeorm_1.UpdateDateColumn)({ name: 'updated_at' })];
+        _complainant_decorators = [(0, typeorm_1.ManyToOne)(function () { return user_entity_1.User; }, function (user) { return user.complaintsAsComplainant; })];
+        _complainee_decorators = [(0, typeorm_1.ManyToOne)(function () { return user_entity_1.User; }, function (user) { return user.complaintsAsComplainee; })];
+        _captain_decorators = [(0, typeorm_1.ManyToOne)(function () { return captain_entity_1.Captain; }, function (captain) { return captain.complaints; })];
+        _order_decorators = [(0, typeorm_1.ManyToOne)(function () { return order_entity_1.Order; }, function (order) { return order.messages; })];
+        __esDecorate(null, null, _id_decorators, { kind: "field", name: "id", static: false, private: false, access: { has: function (obj) { return "id" in obj; }, get: function (obj) { return obj.id; }, set: function (obj, value) { obj.id = value; } }, metadata: _metadata }, _id_initializers, _id_extraInitializers);
+        __esDecorate(null, null, _complainantId_decorators, { kind: "field", name: "complainantId", static: false, private: false, access: { has: function (obj) { return "complainantId" in obj; }, get: function (obj) { return obj.complainantId; }, set: function (obj, value) { obj.complainantId = value; } }, metadata: _metadata }, _complainantId_initializers, _complainantId_extraInitializers);
+        __esDecorate(null, null, _complainantType_decorators, { kind: "field", name: "complainantType", static: false, private: false, access: { has: function (obj) { return "complainantType" in obj; }, get: function (obj) { return obj.complainantType; }, set: function (obj, value) { obj.complainantType = value; } }, metadata: _metadata }, _complainantType_initializers, _complainantType_extraInitializers);
+        __esDecorate(null, null, _captainId_decorators, { kind: "field", name: "captainId", static: false, private: false, access: { has: function (obj) { return "captainId" in obj; }, get: function (obj) { return obj.captainId; }, set: function (obj, value) { obj.captainId = value; } }, metadata: _metadata }, _captainId_initializers, _captainId_extraInitializers);
+        __esDecorate(null, null, _orderId_decorators, { kind: "field", name: "orderId", static: false, private: false, access: { has: function (obj) { return "orderId" in obj; }, get: function (obj) { return obj.orderId; }, set: function (obj, value) { obj.orderId = value; } }, metadata: _metadata }, _orderId_initializers, _orderId_extraInitializers);
+        __esDecorate(null, null, _category_decorators, { kind: "field", name: "category", static: false, private: false, access: { has: function (obj) { return "category" in obj; }, get: function (obj) { return obj.category; }, set: function (obj, value) { obj.category = value; } }, metadata: _metadata }, _category_initializers, _category_extraInitializers);
+        __esDecorate(null, null, _title_decorators, { kind: "field", name: "title", static: false, private: false, access: { has: function (obj) { return "title" in obj; }, get: function (obj) { return obj.title; }, set: function (obj, value) { obj.title = value; } }, metadata: _metadata }, _title_initializers, _title_extraInitializers);
+        __esDecorate(null, null, _description_decorators, { kind: "field", name: "description", static: false, private: false, access: { has: function (obj) { return "description" in obj; }, get: function (obj) { return obj.description; }, set: function (obj, value) { obj.description = value; } }, metadata: _metadata }, _description_initializers, _description_extraInitializers);
+        __esDecorate(null, null, _evidence_decorators, { kind: "field", name: "evidence", static: false, private: false, access: { has: function (obj) { return "evidence" in obj; }, get: function (obj) { return obj.evidence; }, set: function (obj, value) { obj.evidence = value; } }, metadata: _metadata }, _evidence_initializers, _evidence_extraInitializers);
+        __esDecorate(null, null, _status_decorators, { kind: "field", name: "status", static: false, private: false, access: { has: function (obj) { return "status" in obj; }, get: function (obj) { return obj.status; }, set: function (obj, value) { obj.status = value; } }, metadata: _metadata }, _status_initializers, _status_extraInitializers);
+        __esDecorate(null, null, _resolvedBy_decorators, { kind: "field", name: "resolvedBy", static: false, private: false, access: { has: function (obj) { return "resolvedBy" in obj; }, get: function (obj) { return obj.resolvedBy; }, set: function (obj, value) { obj.resolvedBy = value; } }, metadata: _metadata }, _resolvedBy_initializers, _resolvedBy_extraInitializers);
+        __esDecorate(null, null, _resolutionNotes_decorators, { kind: "field", name: "resolutionNotes", static: false, private: false, access: { has: function (obj) { return "resolutionNotes" in obj; }, get: function (obj) { return obj.resolutionNotes; }, set: function (obj, value) { obj.resolutionNotes = value; } }, metadata: _metadata }, _resolutionNotes_initializers, _resolutionNotes_extraInitializers);
+        __esDecorate(null, null, _resolutionDate_decorators, { kind: "field", name: "resolutionDate", static: false, private: false, access: { has: function (obj) { return "resolutionDate" in obj; }, get: function (obj) { return obj.resolutionDate; }, set: function (obj, value) { obj.resolutionDate = value; } }, metadata: _metadata }, _resolutionDate_initializers, _resolutionDate_extraInitializers);
+        __esDecorate(null, null, _archived_decorators, { kind: "field", name: "archived", static: false, private: false, access: { has: function (obj) { return "archived" in obj; }, get: function (obj) { return obj.archived; }, set: function (obj, value) { obj.archived = value; } }, metadata: _metadata }, _archived_initializers, _archived_extraInitializers);
+        __esDecorate(null, null, _createdAt_decorators, { kind: "field", name: "createdAt", static: false, private: false, access: { has: function (obj) { return "createdAt" in obj; }, get: function (obj) { return obj.createdAt; }, set: function (obj, value) { obj.createdAt = value; } }, metadata: _metadata }, _createdAt_initializers, _createdAt_extraInitializers);
+        __esDecorate(null, null, _updatedAt_decorators, { kind: "field", name: "updatedAt", static: false, private: false, access: { has: function (obj) { return "updatedAt" in obj; }, get: function (obj) { return obj.updatedAt; }, set: function (obj, value) { obj.updatedAt = value; } }, metadata: _metadata }, _updatedAt_initializers, _updatedAt_extraInitializers);
+        __esDecorate(null, null, _complainant_decorators, { kind: "field", name: "complainant", static: false, private: false, access: { has: function (obj) { return "complainant" in obj; }, get: function (obj) { return obj.complainant; }, set: function (obj, value) { obj.complainant = value; } }, metadata: _metadata }, _complainant_initializers, _complainant_extraInitializers);
+        __esDecorate(null, null, _complainee_decorators, { kind: "field", name: "complainee", static: false, private: false, access: { has: function (obj) { return "complainee" in obj; }, get: function (obj) { return obj.complainee; }, set: function (obj, value) { obj.complainee = value; } }, metadata: _metadata }, _complainee_initializers, _complainee_extraInitializers);
+        __esDecorate(null, null, _captain_decorators, { kind: "field", name: "captain", static: false, private: false, access: { has: function (obj) { return "captain" in obj; }, get: function (obj) { return obj.captain; }, set: function (obj, value) { obj.captain = value; } }, metadata: _metadata }, _captain_initializers, _captain_extraInitializers);
+        __esDecorate(null, null, _order_decorators, { kind: "field", name: "order", static: false, private: false, access: { has: function (obj) { return "order" in obj; }, get: function (obj) { return obj.order; }, set: function (obj, value) { obj.order = value; } }, metadata: _metadata }, _order_initializers, _order_extraInitializers);
+        __esDecorate(null, _classDescriptor = { value: _classThis }, _classDecorators, { kind: "class", name: _classThis.name, metadata: _metadata }, null, _classExtraInitializers);
+        Complaint = _classThis = _classDescriptor.value;
+        if (_metadata) Object.defineProperty(_classThis, Symbol.metadata, { enumerable: true, configurable: true, writable: true, value: _metadata });
+        __runInitializers(_classThis, _classExtraInitializers);
+    })();
+    return Complaint = _classThis;
+}();
+exports.Complaint = Complaint;

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Production build output
+dist/
+
+# Logs
+logs/
+*.log
+
+# Environment variables
+.env
+.env.production
+.env.staging
+
+# Uploads & temporary data
+uploads/*
+!uploads/.gitkeep
+
+# OS and IDE files
+.DS_Store
+.vscode/
+.idea/

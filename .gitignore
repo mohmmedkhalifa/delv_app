@@ -1,0 +1,45 @@
+# Root level gitignore for DELV Monorepo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Build & compiled outputs
+dist/
+**/dist/
+build/
+**/build/
+
+# Flutter / Dart temporary files
+.dart_tool/
+**/.dart_tool/
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Logs & temp files
+*.log
+logs/
+**/logs/
+
+# User uploads & database runtime files
+uploads/*
+!uploads/.gitkeep
+**/uploads/*
+!**/uploads/.gitkeep
+*.sqlite
+
+# IDE & System files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws

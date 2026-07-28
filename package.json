@@ -1,0 +1,28 @@
+{
+  "name": "delv-app-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DELV Delivery Platform - Monorepo housing Backend API, Admin Dashboard, and Mobile App",
+  "workspaces": [
+    "backend",
+    "admin-dashboard"
+  ],
+  "scripts": {
+    "backend:dev": "cd backend && npm run start:dev",
+    "backend:build": "cd backend && npm run build",
+    "admin:dev": "cd admin-dashboard && npm run dev",
+    "admin:build": "cd admin-dashboard && npm run build",
+    "mobile:get": "cd mobile_app && flutter pub get",
+    "mobile:run": "cd mobile_app && flutter run"
+  },
+  "keywords": [
+    "delivery-platform",
+    "monorepo",
+    "flutter",
+    "nestjs",
+    "react",
+    "vite"
+  ],
+  "author": "Mohammed Khalifa",
+  "license": "MIT"
+}
